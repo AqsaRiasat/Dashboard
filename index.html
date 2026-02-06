@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack - Health Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="dash-container">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <h2>FitTrack</h2>
+        <i class="ri-close-line close-sidebar" id="menuClose"></i>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li><i class="ri-heart-pulse-line"></i>
+            <span>Overview</span>
+          </li>
+          <li><i class="ri-run-line"></i>
+            <span>Workouts</span>
+          </li>
+          <li><i class="ri-apple-line"></i>
+            <span>Nutrition</span>
+          </li>
+          <li><i class="ri-rest-time-line"></i>
+            <span>Sleep Analysis</span>
+          </li>
+          <li>
+            <i class="ri-settings-3-line"></i>
+            <span>Profile Settings</span>
+          </li>
+        </ul>
+      </nav>
+      <div class="activity-log">
+        <h3>Live Vitals</h3>
+        <ul id="logList"></ul>
+      </div>
+    </aside>
+
+
+    <main class="main">
+
+      <header class="topNavbar">
+        <div class="topNavbar-left">
+          <i class="ri-menu-line menu-toggle" id="menuOpen"></i>
+          <h1>Health Analytics</h1>
+        </div>
+        <div class="topNavbar-right">
+          <i class="ri-search-line"></i>
+          <i class="ri-notification-3-line"></i>
+          <i class="ri-user-heart-line"></i>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="card">
+          <h3>Daily Steps</h3>
+          <p class="stat-users">10,240</p>
+        </div>
+        <div class="card">
+          <h3>Calories Burned</h3>
+          <p class="stat-requests">2,450 kcal</p>
+        </div>
+        <div class="card">
+          <h3>Sleep Quality</h3>
+          <p class="stat-accuracy">85%</p>
+        </div>
+        <div class="card">
+          <h3>Avg Heart Rate</h3>
+          <p class="stat-response">72 bpm</p>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="chart-container">
+          <h3 class="chart-title">Activity Trend</h3>
+          <p class="chart-subtitle">Weekly movement growth</p>
+          <canvas id="lineChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3 class="chart-title">Exercises by Type</h3>
+          <p class="chart-subtitle">Workout category comparison</p>
+          <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3 class="chart-title">Nutrition Distribution</h3>
+          <p class="chart-subtitle">Daily macro-nutrient intake</p>
+          <canvas id="doughnutChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3>Fitness Performance</h3>
+          <p class="chart-subtitle">Strength, stamina & recovery analysis</p>
+          <canvas id="radarChart"></canvas>
+        </div>
+
+      </section>
+
+      <section class="table-container">
+        <div class="table-header">
+          <div class="header-info">
+            <h3>Recent Workouts</h3>
+            <p>Monitor your daily training sessions</p>
+          </div>
+
+          <div class="header-actions">
+            <div class="search-box-wrapper">
+              <i class="ri-search-line"></i>
+              <input type="text" id="tableSearch" placeholder="Filter workouts...">
+            </div>
+            <button onclick="resetDashboard()" class="reset-btn">
+              <i class="ri-refresh-line"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>EXERCISE</th>
+                <th>DURATION</th>
+                <th>INTENSITY</th>
+              </tr>
+            </thead>
+            <tbody class="table-body">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="notification-container"></div>
+
+    </main>
+  </div>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
